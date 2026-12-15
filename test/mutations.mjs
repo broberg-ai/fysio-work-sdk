@@ -77,7 +77,7 @@ const mutations = [
   { name: "check does not require createModule", file: "src/check.ts",
     mutate: (s) => s.replace("if (!files.some((f) => CREATE_MODULE.test(f.content)))", "if (false)") },
   { name: "check does not validate the manifest", file: "src/check.ts",
-    mutate: (s) => s.replace("if (r.success) return [];", "if (true) return [];") },
+    mutate: (s) => s.replace("const r = ManifestStrict.safeParse(raw);", "const r = { success: true as const, data: raw as any };") },
   { name: "check accepts a missing manifest", file: "src/check.ts",
     mutate: (s) => s.replace("if (content === undefined)\n", "if (false)\n") },
   // cli + init
