@@ -1,7 +1,7 @@
 # Dit første modul på 30 minutter
 
 Fra ingenting til et modul der kører mod sandkassen på din egen maskine — uden at spørge
-nogen. Du skal bruge Node 20 eller nyere.
+nogen. Du skal bruge Node 22.12 eller nyere.
 
 > **Early access.** Sandkassen er en falsk platform på din maskine. Den rigtige platform er
 > ikke åben for udrulning endnu. Alt i denne vejledning køres af SDK'ets egne tests, så den

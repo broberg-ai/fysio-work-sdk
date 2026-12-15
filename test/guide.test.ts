@@ -21,6 +21,14 @@ test("the guide has the steps the test runs, in order", () => {
   expect(steps).toEqual(["npx @fysio-work/sdk init mit-modul", "cd mit-modul", "npm install", "npm run check", "npm run dev", "npm test"]);
 });
 
+// F006.78: the template's dev tools (vitest 5) need Node 22.12 — the guide must name the same floor.
+test("the guide names the Node version the template requires", () => {
+  const template = JSON.parse(readFileSync(new URL("../templates/module/package.json", import.meta.url), "utf8"));
+  const floor = String(template.engines?.node).replace(/^>=/, "");
+  expect(floor).toMatch(/^\d+(\.\d+)*$/);
+  expect(guide).toContain(`Du skal bruge Node ${floor} eller nyere.`);
+});
+
 test("every step of the guide works on a fresh module", async () => {
   let cwd = mkdtempSync(join(tmpdir(), "fysio-work-guide-"));
   const out: string[] = [];
