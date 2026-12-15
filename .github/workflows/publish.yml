@@ -17,11 +17,14 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-          cache: npm
+          # No dependency cache: this workflow publishes, and a poisoned cache would ship (zizmor cache-poisoning).
+          package-manager-cache: false
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
@@ -37,11 +40,14 @@ jobs:
       contents: read
       id-token: write # lets GitHub mint the OIDC token npm exchanges for publish
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+          package-manager-cache: false
       # OIDC trusted publishing needs npm >= 11.5.1; 12.0.0's global install breaks provenance (components).
       - name: Upgrade npm
         run: npm install -g npm@11.5.1

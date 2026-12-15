@@ -1,0 +1,13 @@
+{
+  "purpose": "team_invite",
+  "audience": "enduser",
+  "subject": "Du er inviteret til {{projektNavn}}",
+  "preheader": "Du er inviteret — klik på knappen, så er du logget ind. Ingen adgangskode.",
+  "blocks": [
+    { "type": "heading", "text": "Hej {{fornavn}}" },
+    { "type": "paragraph", "text": "Du er inviteret til at følge {{projektNavn}} — fysio.work SDK'et, som moduler til fysio.work-platformen bygges med." },
+    { "type": "button", "text": "Åbn {{projektNavn}}", "url": "{{invite_url}}" },
+    { "type": "note", "text": "Linket virker i {{linkGyldighed}} og er kun til {{email}}. Du logger ind uden adgangskode." }
+  ],
+  "brand": { "footerLines": ["fysio.work"] }
+}

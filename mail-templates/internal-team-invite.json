@@ -1,0 +1,13 @@
+{
+  "purpose": "team_invite",
+  "audience": "internal",
+  "subject": "Du er tilføjet til projektgruppen for {{projektNavn}}",
+  "preheader": "Du er tilføjet til projektgruppen — klik på knappen, så er du logget ind.",
+  "blocks": [
+    { "type": "heading", "text": "Hej {{fornavn}}" },
+    { "type": "paragraph", "text": "Du er tilføjet til projektgruppen for {{projektNavn}} (fysio.work SDK). Her ser du tavlen, planerne og status." },
+    { "type": "button", "text": "Åbn {{projektNavn}}", "url": "{{invite_url}}" },
+    { "type": "note", "text": "Linket virker i {{linkGyldighed}} og er kun til {{email}}." }
+  ],
+  "brand": { "footerLines": ["fysio.work"] }
+}
