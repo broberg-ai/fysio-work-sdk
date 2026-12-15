@@ -20,6 +20,14 @@ describe("the template itself", () => {
   test("passes check", () => {
     expect(checkModuleDir(TEMPLATE_DIR)).toEqual([]);
   });
+
+  // F006.78: ranges resolved to vulnerable vitest/vite on a fresh install (2 critical in npm audit).
+  test("pins every dev tool to an exact version", () => {
+    const pkg = JSON.parse(readFileSync(join(TEMPLATE_DIR, "package.json"), "utf8"));
+    const devDeps = Object.entries(pkg.devDependencies as Record<string, string>);
+    expect(devDeps.length).toBeGreaterThan(0);
+    for (const [name, version] of devDeps) expect(version, name).toMatch(/^\d+\.\d+\.\d+$/);
+  });
 });
 
 describe("init", () => {
